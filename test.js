@@ -37,3 +37,12 @@ test("section links have a target", () => {
   for (const [, name] of html.matchAll(/href="#([^"]+)"/g))
     assert.ok(html.includes('id="' + name + '"'), name);
 });
+test("professional context and public examples", () => {
+  const html = read("index.html");
+  assert.ok(html.indexOf('id="experience"') < html.indexOf('id="work"'));
+  assert.match(html, /Nirvana Solutions · In design/);
+  assert.match(html, /96a988225/);
+  assert.doesNotMatch(html, /gmail\.com|96e988225/);
+  for (const flow of ["trade", "positions", "fix", "career"])
+    assert.ok(html.includes('data-flow="' + flow + '"'));
+});

@@ -7,7 +7,7 @@
     <title>Piyush Upadhyay — Full Stack AI Engineer</title>
     <meta
       name="description"
-      content="Explore Piyush Upadhyay’s Python projects, interactive benchmarks, open-source patches and engineering background."
+      content="Piyush Upadhyay, Full Stack AI Engineer at Nirvana Solutions. Explore enterprise AI, trading systems, Java FIX gateway design and personal projects."
     />
     <link rel="icon" href="mark.svg" />
     <link
@@ -30,7 +30,8 @@
         ></a
       >
       <nav>
-        <a href="#work">Projects</a><a href="#source">Open source</a
+        <a href="#experience">Experience</a><a href="#fix">FIX gateway</a
+        ><a href="#work">Projects</a><a href="#source">Open source</a
         ><a href="#about">About</a>
       </nav>
       <a class="gh" href="https://github.com/piyushu69"
@@ -41,16 +42,20 @@
       <section class="hero">
         <div class="intro">
           <div class="eyebrow">
-            <i></i> Full Stack AI Engineer &nbsp; / &nbsp; India
+            <i></i> Nirvana Solutions · 4 years in engineering
           </div>
           <h1>Piyush<br />Upadhyay<span>.</span></h1>
+          <div class="title">
+            Software Development Engineer <span>/</span> Full Stack AI Engineer
+          </div>
           <p>
-            I build AI applications with .NET, Python, and React. Explore how I
-            test agent approvals, search quality, and model predictions.
+            I build trading platforms and AI assistants that connect language
+            models to live enterprise data. My work spans distributed .NET
+            services, Python agents and React dashboards.
           </p>
           <div class="actions">
-            <a class="cta" href="#work">Explore projects <span>↓</span></a
-            ><a href="#source">My pull requests ↗</a>
+            <a class="cta" href="#experience">View experience <span>↓</span></a
+            ><a href="#work">Personal projects ↘</a>
           </div>
         </div>
         <div class="stage">
@@ -67,14 +72,144 @@
       </section>
       <div class="ticker" aria-hidden="true">
         <div>
-          Python <b>✳</b> FastAPI <b>✳</b> SQLite <b>✳</b> scikit-learn
-          <b>✳</b> JavaScript <b>✳</b> Angular <b>✳</b> Java <b>✳</b> GitHub
-          Actions <b>✳</b>
+          C# / .NET <b>✳</b> Python <b>✳</b> FastMCP <b>✳</b> React
+          <b>✳</b> Kafka <b>✳</b> Java <b>✳</b> PostgreSQL <b>✳</b> SignalR
+          <b>✳</b> Azure <b>✳</b>
         </div>
       </div>
-      <section id="work" class="panel">
-        <div class="eyebrow">01 / Experiments</div>
-        <h2>Selected work<span>.</span></h2>
+      <section class="panel" id="experience">
+        <div class="eyebrow">01 / What I do</div>
+        <h2>Professional experience<span>.</span></h2>
+        <div class="role">
+          <div>
+            <h3>Nirvana Solutions</h3>
+            Software Engineer · Gurugram, India
+          </div>
+          <small>Aug 2023 — Present</small>
+        </div>
+        <p>
+          I build trading software for people who need to know what changed in a
+          portfolio and why. My work spans the services that process trades, the
+          screens traders watch and the AI tools they use to ask questions.
+        </p>
+        <div class="numbers">
+          <div><strong>60</strong>MCP tools built</div>
+          <div><strong>8+</strong>.NET services co-developed</div>
+          <div><strong>30%</strong>SQL query performance gain</div>
+        </div>
+        <div class="case">
+          <div>
+            <small>Enterprise AI / FastMCP · Python</small>
+            <h3>From a question to a position.</h3>
+            <p>
+              I connected ChatGPT and Claude to NirvanaOne and Snowflake. My MCP
+              app lets users explore live positions and historical data without
+              leaving the conversation.
+            </p>
+            <p>
+              I used Entra ID, OAuth and role checks to control access, and
+              isolated each user’s workspace across tenants. Order entry
+              requires compliance checks and user confirmation.
+            </p>
+          </div>
+          <div data-flow="positions"></div>
+        </div>
+        <div class="case">
+          <div>
+            <small>Trading systems / .NET · Kafka · React</small>
+            <h3>NirvanaOne</h3>
+            <p>
+              I co-designed services for orders, positions, compliance and
+              real-time profit and loss behind a YARP gateway. I built React and
+              AG Grid views that receive updates through SignalR.
+            </p>
+            <p>
+              I made Kafka consumers safe to retry, routed persistent failures
+              to dead-letter queues and tuned SQL Server queries, indexes and
+              stored procedures.
+            </p>
+          </div>
+          <div data-flow="trade"></div>
+        </div>
+        <div class="duo">
+          <div>
+            <small>Claude · pgvector · React</small>
+            <h3>AI trading assistant</h3>
+            <p>
+              I combined documentation search with live API calls so clients
+              could place trades and ask follow-up questions about the same
+              order. The assistant guides clients through outages and routes
+              unresolved issues to support.
+            </p>
+          </div>
+          <div>
+            <small>Python · REST APIs</small>
+            <h3>Multi-agent workflows</h3>
+            <p>
+              I built a reusable agent and deployed specialized versions for
+              client processing, calculations and end-of-day checks. They
+              validate inputs, carry context between steps and handle failed
+              tool calls.
+            </p>
+          </div>
+        </div>
+        <div class="role">
+          <div>
+            <h3>Nirvana Solutions</h3>
+            Software Developer Intern · Gurugram, India
+          </div>
+          <small>Jan — Jun 2023</small>
+        </div>
+        <p>
+          I built a T+1 reconciliation module that flagged trade mismatches
+          through REST APIs and improved reporting screens in React and Power
+          BI.
+        </p>
+      </section>
+      <section class="panel" id="fix">
+        <div class="eyebrow">02 / Nirvana Solutions · In design</div>
+        <h2>Java FIX gateway<span>.</span></h2>
+        <div class="case" id="fill-example">
+          <div>
+            <small>Financial Information eXchange / Drop copy</small>
+            <h3>One fill, one booking.</h3>
+            <p>
+              I’m designing a Java gateway that receives copies of broker
+              executions for order and portfolio management systems. If a
+              connection drops, the broker may resend a fill. How do you keep a
+              100-share purchase from becoming 200?
+            </p>
+            <p>
+              The design keeps the original messages, checks execution identity
+              and links corrections to earlier versions. Trades with unclear
+              ownership wait for review. The example uses simulated data.
+            </p>
+          </div>
+          <div data-flow="fix"></div>
+        </div>
+      </section>
+      <section class="panel" id="work">
+        <div class="eyebrow">03 / What I build independently</div>
+        <h2>Personal projects<span>.</span></h2>
+        <div class="case" id="careerpilot">
+          <div>
+            <small>Private project / FastAPI · React · SQLite</small>
+            <h3>CareerPilot</h3>
+            <p>
+              I built a macOS app to automate the repetitive parts of my job
+              search. It finds openings across job feeds and employer boards,
+              checks whether I can apply from India and ranks matches against my
+              skills.
+            </p>
+            <p>
+              It prepares a tailored résumé from verified experience and helps
+              fill supported forms in Chrome. I review the exact answers before
+              submission. If the form changes, I have to approve it again.
+            </p>
+          </div>
+          <div data-flow="career"></div>
+        </div>
+        <h3>Engineering experiments</h3>
         <p>
           Explore the results from three local experiments. Each one includes
           the source, tests and a benchmark you can run yourself.
@@ -170,7 +305,7 @@
         </article>
       </section>
       <section id="source" class="panel">
-        <div class="eyebrow">02 / Upstream</div>
+        <div class="eyebrow">04 / Upstream</div>
         <h2>Open source<span>.</span></h2>
         <a class="pull" href="https://github.com/karpathy/micrograd/pull/138"
           ><small>PR #138</small>
@@ -204,7 +339,7 @@
         </p>
       </section>
       <section class="panel" id="about">
-        <div class="eyebrow">03 / Background</div>
+        <div class="eyebrow">05 / Background</div>
         <h2>How I got here<span>.</span></h2>
         <div class="bio">
           <div>
@@ -221,16 +356,18 @@
           </div>
           <div class="history">
             <div>
-              Software engineering trainee<small
-                >Nirvana Solutions · Web development</small
+              B.Tech in Information Technology<small
+                >GLA University · 2019–2023 · CGPA 8.41/10</small
               >
             </div>
             <div>
-              Java developer intern<small>Spark Foundation · 2021</small>
+              AI &amp; retrieval<small
+                >FastMCP · LangGraph · pgvector · Qdrant</small
+              >
             </div>
             <div>
-              Computer science &amp; engineering<small
-                >GLA University · B.Tech studies</small
+              Infrastructure &amp; security<small
+                >Azure · Docker · Kubernetes · OAuth · RBAC</small
               >
             </div>
           </div>
@@ -244,10 +381,10 @@
       </section>
     </main>
     <footer>
-      <div class="eyebrow">04 / More work</div>
+      <div class="eyebrow">06 / Connect</div>
       <a class="big" href="https://github.com/piyushu69">@piyushu69 ↗</a>
       <div class="cap">
-        <a href="https://www.linkedin.com/in/piyush-kumar-upadhyay-96e988225"
+        <a href="https://www.linkedin.com/in/piyush-kumar-upadhyay-96a988225"
           >LinkedIn ↗</a
         >
         <a href="https://github.com/piyushu69/piyushu69.github.io"

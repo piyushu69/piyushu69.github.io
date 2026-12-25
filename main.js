@@ -338,3 +338,147 @@ $("#miss").onclick = (e) => {
     $("#specimen").textContent =
       "Choose a sample to compare prediction and label.";
 };
+
+// Illustrative walkthroughs only. No requests leave the browser.
+const stories = {
+  positions: [
+    "Position lookup",
+    [
+      [
+        "Question",
+        "What do I hold in Fund A?",
+        "The assistant selects the positions tool.",
+      ],
+      [
+        "Access",
+        "Workspace A · role verified",
+        "The server checks identity and permissions before reading positions.",
+      ],
+      [
+        "Tool call",
+        "Fund A · 3 holdings",
+        "The tool requests only data in the authorized workspace.",
+      ],
+      [
+        "MCP app",
+        "50% / 30% / 20%",
+        "The app displays the three weights for comparison.",
+      ],
+    ],
+  ],
+  trade: [
+    "Order update",
+    [
+      [
+        "Event",
+        "Order 42 · filled",
+        "An execution event arrives through Kafka.",
+      ],
+      [
+        "Consumer",
+        "Position +100",
+        "The service applies the update and records that it processed the event.",
+      ],
+      [
+        "Retry",
+        "Position still +100",
+        "A repeated event has no additional effect on the position.",
+      ],
+      [
+        "Dashboard",
+        "100 shares",
+        "SignalR pushes the position to the trader’s React view.",
+      ],
+    ],
+  ],
+  fix: [
+    "Replay simulation",
+    [
+      [
+        "Receive",
+        "Fill A · +100 shares",
+        "The gateway stores the original execution report and resolves its owner.",
+      ],
+      [
+        "Book",
+        "1 booking · 100 shares",
+        "The downstream system acknowledges the trade. The connection drops.",
+      ],
+      [
+        "Replay",
+        "2 reports · 1 booking",
+        "The broker resends fill A. Its execution identity matches the recorded fill, so the position stays at 100.",
+      ],
+      [
+        "Correct",
+        "100 → 80 shares",
+        "A distinct correction references fill A. The gateway links both versions and applies the −20 share change once.",
+      ],
+    ],
+  ],
+  career: [
+    "Application review",
+    [
+      [
+        "Discover",
+        "3 open roles",
+        "One role lacks evidence of eligibility from India. Two remain for ranking.",
+      ],
+      [
+        "Rank",
+        "2 eligible · 1 shortlisted",
+        "I choose the opening that best matches my skills.",
+      ],
+      [
+        "Prepare",
+        "Draft ready",
+        "CareerPilot selects verified experience and helps fill a supported form.",
+      ],
+      [
+        "Review",
+        "Approval required",
+        "I inspect the answers. Any change to the form invalidates the approval before submission.",
+      ],
+    ],
+  ],
+};
+for (const el of document.querySelectorAll("[data-flow]")) {
+  const [name, steps] = stories[el.dataset.flow];
+  el.innerHTML =
+    '<div class="cap"></div><div class="path"></div><div class="result" aria-live="polite"><strong></strong><p></p></div><div class="advance"><button>← Back</button><button></button></div>';
+  el.querySelector(".cap").textContent = name + " / Example";
+  const path = el.querySelector(".path"),
+    output = el.querySelector(".result"),
+    [back, next] = el.querySelectorAll(".advance button");
+  let current = 0;
+  const nodes = steps.map(([label], i) => {
+    const btn = document.createElement("button");
+    btn.textContent = label;
+    btn.onclick = () => show(i);
+    path.append(btn);
+    return btn;
+  });
+  function show(i) {
+    current = i;
+    nodes.forEach((n, j) => {
+      n.setAttribute("aria-pressed", String(i === j));
+      n.classList.toggle("passed", j < i);
+    });
+    output.querySelector("strong").textContent = steps[i][1];
+    output.querySelector("p").textContent = steps[i][2];
+    back.disabled = i === 0;
+    next.textContent =
+      i === steps.length - 1 ? "Restart ↺" : steps[i + 1][0] + " →";
+    if (running)
+      output.animate(
+        [
+          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 320 },
+      );
+  }
+  back.onclick = () => show(Math.max(current - 1, 0));
+  next.onclick = () => show((current + 1) % steps.length);
+  show(0);
+}
