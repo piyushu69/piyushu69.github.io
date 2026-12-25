@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>Piyush Upadhyay — Software engineer</title>
+<meta name="description" content="Explore Piyush Upadhyay’s Python projects, interactive benchmarks, open-source patches and engineering background.">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" href="space.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body id="top">
+<div class="progress"></div>
+<header><a class="logo" href="#top"><img src="mark.svg" width="37" height="37" alt="">Piyush<span>.dev</span></a>
+<nav><a href="#work">Projects</a><a href="#source">Open source</a><a href="#about">About</a></nav>
+<a class="gh" href="https://github.com/piyushu69">GitHub <span>↗</span></a></header>
+<main>
+<section class="hero">
+<div class="intro">
+<div class="eyebrow"><i></i> Software engineer &nbsp; / &nbsp; India</div>
+<h1>Piyush<br>Upadhyay<span>.</span></h1>
+<p>I build Python tools for AI systems. I test what happens when agents retry, search gets confused, or a model moves behind an API.</p>
+<div class="actions"><a class="cta" href="#work">Explore projects <span>↓</span></a><a href="#source">My pull requests ↗</a></div>
+</div>
+<div class="stage">
+<canvas id="art" aria-label="Rotating three-dimensional trefoil made of glowing filaments. Drag to rotate."></canvas>
+<div class="controls"><button id="form" aria-label="Change sculpture">01 / Trefoil &nbsp; →</button><button id="motion">Ⅱ Pause motion</button></div>
+</div>
+</section>
+<div class="ticker" aria-hidden="true"><div>Python <b>✳</b> FastAPI <b>✳</b> SQLite <b>✳</b> scikit-learn <b>✳</b> JavaScript <b>✳</b> Angular <b>✳</b> Java <b>✳</b> GitHub Actions <b>✳</b></div></div>
+<section id="work" class="panel">
+<div class="eyebrow">01 / Experiments</div>
+<h2>Selected work<span>.</span></h2>
+<p>Explore the results from three local experiments. Each one includes the source, tests and a benchmark you can run yourself.</p>
+<article class="case">
+<div><small>01A &nbsp; / &nbsp; Concurrency</small><h3>Approval Ledger</h3>
+<p>Eight threads try to approve one request 32 times. A conditional SQLite update lets one decision through. The queue entry and the decision commit together.</p>
+<p>Across ten benchmark runs, exactly one approval succeeded in each run.</p>
+<a class="out" href="https://github.com/piyushu69/approval-ledger">Source &amp; tests ↗</a></div>
+<div class="viz"><div class="cap">Recorded run <button id="replay">↻ Replay</button></div><div id="race"></div><div class="cap"><strong>1 approval</strong>31 retries</div><output id="raceInfo">Select an attempt to see its duration.</output></div>
+</article>
+<article class="case">
+<div><small>01B &nbsp; / &nbsp; Retrieval</small><h3>Evidence Search</h3>
+<p>A question about travel insurance retrieves a policy on travel receipts. Both contain “travel.” Is that enough evidence to answer?</p>
+<p>Move the cutoff to see when TF-IDF returns a passage or stays silent. Word overlap got 8 of these 13 questions right.</p>
+<a class="out" href="https://github.com/piyushu69/evidence-search">Source &amp; questions ↗</a></div>
+<div class="viz"><div class="cap"><label for="cut">Similarity cutoff</label><strong id="value">0.25</strong></div>
+<input id="cut" type="range" min="1" max="100" value="25">
+<div id="bars"></div><div class="cap"><strong id="tally"></strong><button id="reset">Reset ↺</button></div>
+<label for="question">Inspect a question</label><select id="question"></select><output id="finding"></output></div>
+</article>
+<article class="case">
+<div><small>01C &nbsp; / &nbsp; Model serving</small><h3>Iris Serve</h3>
+<p>Does the API agree with the offline classifier? All 30 responses matched. Two predictions still missed the true species.</p>
+<p>Logistic regression scored 0.933 macro F1 against 0.167 for the baseline. The model uses four measurements. The plot shows two.</p>
+<a class="out" href="https://github.com/piyushu69/iris-serve">Source &amp; API demo ↗</a></div>
+<div class="viz"><div class="cap">Petal width ↑ <button id="miss">Show errors</button></div><div id="plot"></div><div class="cap"><span>● Correct &nbsp; <em>× Error</em></span> Petal length →</div><output id="specimen">Choose a sample to compare prediction and label.</output></div>
+</article>
+</section>
+<section id="source" class="panel">
+<div class="eyebrow">02 / Upstream</div><h2>Open source<span>.</span></h2>
+<a class="pull" href="https://github.com/karpathy/micrograd/pull/138"><small>PR #138</small><div><h3>micrograd</h3><p>Two neurons, one iterator. The first neuron consumed both inputs, so the second returned zero. My patch shares just the values needed and tests the resulting gradients.</p><code>[11, 0] &nbsp; → &nbsp; [11, 11]</code></div><span>↗</span></a>
+<a class="pull" href="https://github.com/Adi-3108/AgentsSwarm/pull/10"><small>PR #10</small><div><h3>AgentsSwarm</h3><p>The test mocked a helper the route no longer exposed. I supplied the database dependency directly and checked that a second approval neither opens the gate nor publishes an event.</p><code>HTTP 400 &nbsp; · &nbsp; 2 tests passed</code></div><span>↗</span></a>
+<p class="note">These links open the upstream proposals and their current review status. I use Codex to help implement, test and document my work.</p>
+</section>
+<section class="panel" id="about"><div class="eyebrow">03 / Background</div><h2>How I got here<span>.</span></h2>
+<div class="bio"><div><p>I started with Java and Android, moved into web development, and now work on the boundary between models and applications.</p><p>My favorite starting point is a reproducible bug. A tiny failing example makes it easier to explain what changed and why a fix works.</p></div>
+<div class="history"><div>Software engineering trainee<small>Nirvana Solutions · Web development</small></div><div>Java developer intern<small>Spark Foundation · 2021</small></div><div>Computer science &amp; engineering<small>GLA University · B.Tech studies</small></div></div></div>
+<div class="archive"><a href="https://github.com/piyushu69/Lets-Blog">Angular blog ↗</a><a href="https://github.com/piyushu69/Issue_Management_system">Issue board ↗</a><a href="https://github.com/piyushu69/LeetCode">Java exercises ↗</a></div>
+</section></main>
+<footer><div class="eyebrow">04 / More work</div><a class="big" href="https://github.com/piyushu69">@piyushu69 ↗</a><div class="cap">Piyush Upadhyay <a href="https://github.com/piyushu69/piyushu69.github.io">Site source ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body></html>
