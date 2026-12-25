@@ -17,3 +17,7 @@ The page reads a fixed snapshot in [data.js](data.js). Interactions happen in th
 - [Iris Serve](https://github.com/piyushu69/iris-serve) supplied a 30-row holdout with two petal measurements, true labels and predictions from the four-feature model.
 
 Space Grotesk is bundled under the [SIL Open Font License](OFL.txt). Built with Codex assistance.
+
+## Verification
+
+Run `node --test test.js` to check the benchmark totals, recorded outcomes and section links.
