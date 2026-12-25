@@ -886,3 +886,31 @@ html.still {
     padding: 10px 13px;
   }
 }
+#skills dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 6%;
+}
+#skills dl div {
+  border-top: 1px solid var(--edge);
+  padding: 20px 0;
+}
+#skills dt {
+  color: var(--mint);
+  font-size: 19px;
+}
+#skills dd {
+  margin: 6px 0;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  #skills dl {
+    display: block;
+  }
+}
+@media (min-width: 811px) and (max-width: 1100px) {
+  nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+}

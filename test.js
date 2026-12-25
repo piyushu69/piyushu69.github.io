@@ -40,7 +40,7 @@ test("section links have a target", () => {
 test("professional context and public examples", () => {
   const html = read("index.html");
   assert.ok(html.indexOf('id="experience"') < html.indexOf('id="work"'));
-  assert.match(html, /Nirvana Solutions · In design/);
+  assert.match(html, /Nirvana Solutions · Completed project/);
   assert.match(html, /96a988225/);
   assert.doesNotMatch(html, /gmail\.com|96e988225/);
   for (const flow of ["trade", "positions", "fix", "career"])
