@@ -341,6 +341,31 @@ $("#miss").onclick = (e) => {
 
 // Illustrative walkthroughs only. No requests leave the browser.
 const stories = {
+  reconcile: [
+    "Trade comparison",
+    [
+      [
+        "Read",
+        "Trade C · 60 shares",
+        "On the next business day, compare yesterday’s trades with a separate statement.",
+      ],
+      [
+        "Match",
+        "Statement · 50 shares",
+        "Match the trade references before comparing quantities.",
+      ],
+      [
+        "Compare",
+        "10 shares apart",
+        "The recorded quantity exceeds the statement by ten shares.",
+      ],
+      [
+        "Flag",
+        "Review required",
+        "Show both values for investigation. A mismatch alone cannot establish which record is right.",
+      ],
+    ],
+  ],
   positions: [
     "Position lookup",
     [
@@ -371,17 +396,17 @@ const stories = {
     [
       [
         "Event",
-        "Order 42 · filled",
+        "Trade 42 · filled",
         "An execution event arrives through Kafka.",
       ],
       [
         "Consumer",
-        "Position +100",
+        "Trade 42 · +100 shares",
         "The service applies the update and records that it processed the event.",
       ],
       [
         "Retry",
-        "Position still +100",
+        "Trade 42 · still +100",
         "A repeated event has no additional effect on the position.",
       ],
       [
@@ -402,16 +427,16 @@ const stories = {
       [
         "Book",
         "1 booking · 100 shares",
-        "The downstream system acknowledges the trade. The connection drops.",
+        "The position now includes 100 shares from fill A.",
       ],
       [
         "Replay",
-        "2 reports · 1 booking",
+        "Fill A · still 100 shares",
         "The broker resends fill A. Its execution identity matches the recorded fill, so the position stays at 100.",
       ],
       [
         "Correct",
-        "100 → 80 shares",
+        "Fill A · 100 → 80 shares",
         "A distinct correction references fill A. The gateway links both versions and applies the −20 share change once.",
       ],
     ],
@@ -437,48 +462,360 @@ const stories = {
       [
         "Review",
         "Approval required",
-        "I inspect the answers. Any change to the form invalidates the approval before submission.",
+        "I inspect the answers. A changed form or expired approval requires a fresh review.",
       ],
     ],
   ],
 };
+Object.assign(stories, {
+  order: [
+    "Order review",
+    [
+      ["Draft", "Buy 100 shares", "A trader prepares a ticket for review."],
+      [
+        "Review",
+        "100 shares approved",
+        "The trader confirms the details. The order passes the example compliance check.",
+      ],
+      [
+        "Edit",
+        "Quantity changed to 80",
+        "A second edit changes the ticket while the first request is in progress.",
+      ],
+      [
+        "Stop",
+        "Review again",
+        "The two quantities differ. The previous approval cannot authorize the edited order.",
+      ],
+    ],
+  ],
+  support: [
+    "Answer sources",
+    [
+      [
+        "Ask",
+        "How do I check a fill?",
+        "The assistant looks for instructions in the product guide.",
+      ],
+      [
+        "Guide",
+        "Open order history",
+        "Documentation explains where to look. It cannot tell us whether a particular trade filled.",
+      ],
+      [
+        "Follow up",
+        "Did mine fill?",
+        "The assistant keeps the selected order in context and requests its current status.",
+      ],
+      [
+        "Live API",
+        "40 of 100 filled",
+        "The live result shows a partial fill. The other 60 shares are still open.",
+      ],
+    ],
+  ],
+  jobs: [
+    "End-of-day run",
+    [
+      [
+        "Validate",
+        "Inputs ready",
+        "Check that the account and business date match the requested calculation.",
+      ],
+      [
+        "Accept",
+        "Job 7 accepted",
+        "The service returns a reference. The closing check is still on hold.",
+      ],
+      [
+        "Poll",
+        "Job 7 running",
+        "Check the existing job rather than starting a duplicate.",
+      ],
+      [
+        "Close",
+        "Result verified",
+        "The calculation finished for the requested date. The closing check can begin.",
+      ],
+    ],
+  ],
+  wake: [
+    "Phrase detection",
+    [
+      [
+        "Sample",
+        "“Hey Nova, set a timer.”",
+        "This fictional phrase illustrates how to identify a wake word.",
+      ],
+      [
+        "Label",
+        "Hey Nova",
+        "Mark the activation phrase separately from the command that follows.",
+      ],
+      [
+        "Compare",
+        "“I met Nova today.”",
+        "A name in a conversation should not trigger the assistant.",
+      ],
+      [
+        "Test",
+        "“Hey Nova, lights on.”",
+        "The same wake phrase introduces a new command. The expected label is a match.",
+      ],
+    ],
+  ],
+  evaluation: [
+    "Response review",
+    [
+      [
+        "Prompt",
+        "Did my export finish?",
+        "A user asks an agent to check the status of a file.",
+      ],
+      [
+        "Trace",
+        "Tool result · queued",
+        "The tool accepted the export. The agent replies that the file is ready.",
+      ],
+      [
+        "Find gap",
+        "Unsupported claim",
+        "The response describes a completed export without evidence of completion.",
+      ],
+      [
+        "Correct",
+        "“Your export is queued.”",
+        "Report the observed state and suggest checking again before downloading.",
+      ],
+    ],
+  ],
+  logs: [
+    "Trace explorer",
+    [
+      [
+        "Alert",
+        "Checkout timed out",
+        "Three services logged errors within the same second.",
+      ],
+      [
+        "Group",
+        "Request 16",
+        "Filter out other requests and order the remaining events by time.",
+      ],
+      [
+        "Trace",
+        "Stock lookup · 3 s",
+        "The inventory request stalled before checkout reported its timeout.",
+      ],
+      [
+        "Inspect",
+        "Check inventory latency",
+        "Compare other traces to test this hypothesis. Timing alone cannot prove the cause.",
+      ],
+    ],
+  ],
+  invoice: [
+    "Sample invoice",
+    [
+      [
+        "Order",
+        "2 shirts + 1 scarf",
+        "Read the quantities and prices from a fictional order.",
+      ],
+      [
+        "Shirts",
+        "2 × ₹650 = ₹1,300",
+        "Multiply the unit price by the shirt quantity.",
+      ],
+      ["Scarf", "1 × ₹300 = ₹300", "Add a separate line for the scarf."],
+      [
+        "Total",
+        "₹1,600",
+        "The invoice lists three items across two lines. The seller can verify the total.",
+      ],
+    ],
+  ],
+  hotel: [
+    "Sample booking",
+    [
+      ["Dates", "12–14 October", "A guest requests one room for two nights."],
+      ["Search", "2 rooms available", "Check availability across both nights."],
+      [
+        "Select",
+        "Room B selected",
+        "Review the stay dates and selected room before confirmation.",
+      ],
+      [
+        "Book",
+        "1 room remaining",
+        "The confirmed reservation takes Room B out of availability for both nights.",
+      ],
+    ],
+  ],
+});
+const variants = {
+  positions: ["Order review", "order"],
+  support: [
+    "API timeout",
+    [
+      "Timeout",
+      "Status unknown",
+      "A failed lookup gives no evidence of a fill. Offer a fresh check or a support handoff.",
+    ],
+  ],
+  jobs: [
+    "Timeout",
+    [
+      "Hold",
+      "Closing paused",
+      "The status check timed out. Look up job 7 again before starting another calculation.",
+    ],
+  ],
+  career: [
+    "Form changed",
+    [
+      "Recheck",
+      "New question added",
+      "The form changed after approval. CareerPilot blocks submission until I review the revised answers in Chrome.",
+    ],
+  ],
+};
+const illustrations = {
+  reconcile: ["60", "50", "+10", "Review"],
+  positions: ["Fund A", "Access ✓", "3 holdings", "50·30·20"],
+  order: ["100", "100 ✓", "80", "Blocked"],
+  trade: ["#42", "+100", "+100", "100"],
+  fix: ["A · 100", "100", "100", "80"],
+  support: ["Question", "Guide", "Order", "40 / 100"],
+  jobs: ["Date ✓", "Job 7", "Running", "Done"],
+  career: ["3 roles", "2 eligible", "1 draft", "Review"],
+  wake: ["Hey", "Nova", "Timer", ""],
+  evaluation: ["Request", "Queued", "Ready?", "Queued"],
+  logs: ["Web", "Checkout", "Stock", "3 s"],
+  invoice: ["3 items", "₹1,300", "+ ₹300", "₹1,600"],
+  hotel: ["2 nights", "2 rooms", "Room B", "1 left"],
+};
 for (const el of document.querySelectorAll("[data-flow]")) {
-  const [name, steps] = stories[el.dataset.flow];
+  const base = el.dataset.flow;
+  let key = base,
+    current = 0,
+    timer,
+    alt = false;
   el.innerHTML =
-    '<div class="cap"></div><div class="path"></div><div class="result" aria-live="polite"><strong></strong><p></p></div><div class="advance"><button>← Back</button><button></button></div>';
-  el.querySelector(".cap").textContent = name + " / Example";
-  const path = el.querySelector(".path"),
-    output = el.querySelector(".result"),
+    '<div class="cap"><span></span><button class="play">▶ Play</button></div><div class="path"></div><div class="strip" aria-hidden="true"></div><div class="result" aria-live="polite"><strong></strong><p></p></div><div class="advance"><button>← Back</button><button></button></div>';
+  const find = (s) => el.querySelector(s),
+    play = find(".play"),
+    path = find(".path"),
+    strip = find(".strip"),
     [back, next] = el.querySelectorAll(".advance button");
-  let current = 0;
-  const nodes = steps.map(([label], i) => {
+  const variant = variants[base];
+  const toggle = document.createElement("button");
+  if (variant) {
+    toggle.className = "variant";
+    find(".result").before(toggle);
+    toggle.onclick = () => {
+      stop();
+      alt = !alt;
+      if (base === "positions") key = alt ? "order" : base;
+      show(base === "positions" ? 0 : 3);
+    };
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = "▶ Play";
+  }
+  const nodes = stories[base][1].map((_, i) => {
     const btn = document.createElement("button");
-    btn.textContent = label;
-    btn.onclick = () => show(i);
+    btn.onclick = () => {
+      stop();
+      show(i);
+    };
     path.append(btn);
+    strip.append(document.createElement("span"));
     return btn;
   });
   function show(i) {
     current = i;
+    const [name, steps] = stories[key];
+    const branch = alt && base !== "positions";
+    const step = (j) => (branch && j === 3 ? variant[1] : steps[j]);
+    find(".cap span").textContent = name + " / Demo";
+    if (variant) {
+      toggle.textContent = alt
+        ? base === "positions"
+          ? "← Position lookup"
+          : "← Normal flow"
+        : "Try " + variant[0] + " ↗";
+      toggle.setAttribute("aria-pressed", String(alt));
+    }
     nodes.forEach((n, j) => {
+      n.textContent = step(j)[0];
       n.setAttribute("aria-pressed", String(i === j));
       n.classList.toggle("passed", j < i);
+      if (key === "wake") return;
+      const tile = strip.children[j];
+      tile.textContent = branch && j === 3 ? "Hold" : illustrations[key][j];
+      tile.className = j > i ? "future" : j === i ? "now" : "";
     });
-    output.querySelector("strong").textContent = steps[i][1];
-    output.querySelector("p").textContent = steps[i][2];
+    if (key === "wake") {
+      strip.replaceChildren(
+        ...Array.from({ length: 38 }, (_, j) => {
+          const bar = document.createElement("i");
+          bar.style.height =
+            15 + Math.abs(Math.sin(j * 1.42) * Math.cos(j * 0.24)) * 80 + "%";
+          bar.className =
+            i === 2
+              ? "future"
+              : i === 1 || i === 3
+                ? j < 19
+                  ? "now"
+                  : "future"
+                : "";
+          return bar;
+        }),
+      );
+    }
+    find(".result strong").textContent = step(i)[1];
+    find(".result p").textContent = step(i)[2];
     back.disabled = i === 0;
-    next.textContent =
-      i === steps.length - 1 ? "Restart ↺" : steps[i + 1][0] + " →";
-    if (running)
-      output.animate(
+    next.textContent = i === 3 ? "Restart ↺" : step(i + 1)[0] + " →";
+    if (running) {
+      find(".result").animate(
         [
-          { opacity: 0, transform: "translateY(8px)" },
+          { opacity: 0.2, transform: "translateY(6px)" },
           { opacity: 1, transform: "none" },
         ],
         { duration: 320 },
       );
+      strip.querySelectorAll(".now").forEach((n, j) =>
+        n.animate([{ transform: "scaleY(.2)" }, { transform: "scaleY(1)" }], {
+          duration: 360,
+          delay: j * 18,
+        }),
+      );
+    }
   }
-  back.onclick = () => show(Math.max(current - 1, 0));
-  next.onclick = () => show((current + 1) % steps.length);
+  back.onclick = () => {
+    stop();
+    show(current - 1);
+  };
+  next.onclick = () => {
+    stop();
+    show((current + 1) % 4);
+  };
+  play.onclick = () => {
+    if (timer) return stop();
+    if (current === 3) show(0);
+    play.textContent = "Ⅱ Pause";
+    timer = setInterval(() => {
+      show(current + 1);
+      if (current === 3) stop();
+    }, 3600);
+  };
+  $("#motion").addEventListener("click", stop);
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) stop();
+  }).observe(el);
   show(0);
 }

@@ -17,9 +17,9 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=projects2" />
     <script defer src="data.js"></script>
-    <script defer src="main.js"></script>
+    <script defer src="main.js?v=projects2"></script>
   </head>
   <body id="top">
     <div class="progress"></div>
@@ -49,13 +49,14 @@
             Software Development Engineer <span>/</span> Full Stack AI Engineer
           </div>
           <p>
-            I build trading platforms and AI assistants that connect language
-            models to live enterprise data. My work spans distributed .NET
-            services, Python agents and React dashboards.
+            I build trading systems and AI assistants at Nirvana Solutions. My
+            work connects the services that process trades, the dashboards
+            traders watch and the tools that let them ask questions about live
+            portfolios.
           </p>
           <div class="actions">
             <a class="cta" href="#experience">View experience <span>↓</span></a
-            ><a href="#work">Personal projects ↘</a>
+            ><a href="#work">Explore projects ↘</a>
           </div>
         </div>
         <div class="stage">
@@ -92,66 +93,86 @@
           portfolio and why. My work spans the services that process trades, the
           screens traders watch and the AI tools they use to ask questions.
         </p>
+        <p class="demo-note">
+          All walkthroughs use fictional examples. Choose a step or press Play
+          to follow the data.
+        </p>
         <div class="numbers">
-          <div><strong>60</strong>MCP tools built</div>
+          <div><strong>50+</strong>MCP tools built</div>
           <div><strong>8+</strong>.NET services co-developed</div>
           <div><strong>30%</strong>SQL query performance gain</div>
         </div>
         <div class="case">
           <div>
-            <small>Enterprise AI / FastMCP · Python</small>
-            <h3>From a question to a position.</h3>
+            <small>FastMCP · Python · Entra ID · OAuth</small>
+            <h3>Portfolio tools for AI assistants</h3>
             <p>
-              I connected ChatGPT and Claude to NirvanaOne and Snowflake. My MCP
-              app lets users explore live positions and historical data without
-              leaving the conversation.
+              I built 50+ MCP tools that let ChatGPT and Claude answer questions
+              about live positions in NirvanaOne and historical results in
+              Snowflake. A user who can see a tool still needs permission to run
+              it in the selected organization.
             </p>
             <p>
-              I used Entra ID, OAuth and role checks to control access, and
-              isolated each user’s workspace across tenants. Order entry
-              requires compliance checks and user confirmation.
+              For orders, I separated review from submission. The user reviews a
+              ticket in chat and confirms the order. The server checks
+              applicable compliance rules and verifies that the order still
+              matches the version it checked before sending it.
             </p>
           </div>
           <div data-flow="positions"></div>
         </div>
         <div class="case">
           <div>
-            <small>Trading systems / .NET · Kafka · React</small>
+            <small>Trading systems / .NET · YARP · Kafka · React</small>
             <h3>NirvanaOne</h3>
             <p>
-              I co-designed services for orders, positions, compliance and
-              real-time profit and loss behind a YARP gateway. I built React and
-              AG Grid views that receive updates through SignalR.
+              I co-designed and built 8+ .NET services for orders, compliance,
+              positions and real-time profit and loss. When Kafka redelivers a
+              trade, my consumers can process it again without counting it
+              twice. Persistent failures go to a dead-letter queue.
             </p>
             <p>
-              I made Kafka consumers safe to retry, routed persistent failures
-              to dead-letter queues and tuned SQL Server queries, indexes and
-              stored procedures.
+              I streamed updates through SignalR to React and AG Grid
+              dashboards. Tuning SQL Server queries, indexes and stored
+              procedures improved query performance by 30%.
             </p>
           </div>
           <div data-flow="trade"></div>
         </div>
-        <div class="duo">
+        <div class="case">
           <div>
             <small>Claude · pgvector · React</small>
             <h3>AI trading assistant</h3>
             <p>
-              I combined documentation search with live API calls so clients
-              could place trades and ask follow-up questions about the same
-              order. The assistant guides clients through outages and routes
-              unresolved issues to support.
+              I built a trading assistant that searches product guides with
+              pgvector and calls live APIs for current information. A client can
+              ask how to check an order, then ask whether that order filled. The
+              assistant keeps the order in context and checks its status with
+              the backend.
+            </p>
+            <p>
+              If a live check fails, the assistant can explain troubleshooting
+              steps and direct unresolved issues to support.
             </p>
           </div>
+          <div data-flow="support"></div>
+        </div>
+        <div class="case">
           <div>
             <small>Python · REST APIs</small>
             <h3>Multi-agent workflows</h3>
             <p>
-              I built a reusable agent and deployed specialized versions for
-              client processing, calculations and end-of-day checks. They
-              validate inputs, carry context between steps and handle failed
-              tool calls.
+              I built reusable Python agents for client processing, calculations
+              and end-of-day checks. Each agent validates the request and calls
+              internal REST services with the client and processing date.
+            </p>
+            <p>
+              An accepted calculation can still be running. The agent checks its
+              status before moving to the next step and flags failures for
+              follow-up.
             </p>
           </div>
+          <div data-flow="jobs"></div>
         </div>
         <div class="role">
           <div>
@@ -160,11 +181,18 @@
           </div>
           <small>Jan — Jun 2023</small>
         </div>
-        <p>
-          I built a T+1 reconciliation module that flagged trade mismatches
-          through REST APIs and improved reporting screens in React and Power
-          BI.
-        </p>
+        <div class="case">
+          <div>
+            <small>REST APIs · React · Power BI</small>
+            <h3>Next-day reconciliation</h3>
+            <p>
+              I built a T+1 reconciliation module that flagged trade mismatches
+              through REST APIs and improved reporting screens in React and
+              Power BI.
+            </p>
+          </div>
+          <div data-flow="reconcile"></div>
+        </div>
       </section>
       <section class="panel" id="fix">
         <div class="eyebrow">02 / Nirvana Solutions · Completed project</div>
@@ -174,42 +202,118 @@
             <small>Java · Spring Boot · Microservices</small>
             <h3>One fill, one booking.</h3>
             <p>
-              I built FIX Gateway at Nirvana Solutions using Java and Spring
-              Boot. Multiple services handle broker execution reports,
-              compliance checks and trade reconciliation for order and portfolio
-              management.
+              I built FIX Gateway in Java and Spring Boot at Nirvana Solutions.
+              Separate services process broker execution reports, check
+              compliance and reconcile trades with the order and portfolio
+              systems.
             </p>
             <p>
-              What happens when a broker sends the same 100-share fill twice?
-              Step through this simulated example to see how a replay differs
-              from a correction.
+              A broker reports a 100-share fill twice, then corrects it to 80.
+              The first report counts once, the replay adds nothing and the
+              correction replaces the original quantity. Step through the
+              reports to see why the final position changes by 80 shares.
             </p>
           </div>
           <div data-flow="fix"></div>
         </div>
       </section>
       <section class="panel" id="work">
-        <div class="eyebrow">03 / What I build independently</div>
-        <h2>Personal projects<span>.</span></h2>
+        <div class="eyebrow">03 / Paid work &amp; personal projects</div>
+        <h2>Selected projects<span>.</span></h2>
+        <div class="jump">
+          <a href="#careerpilot">CareerPilot ↘</a
+          ><a href="#wake">TELUS Digital ↘</a
+          ><a href="#evaluation">DataAnnotation ↘</a
+          ><a href="#logs">Log analyzer ↘</a><a href="#invoice">Invoices ↘</a
+          ><a href="#hotel">Hotel ↘</a
+          ><a href="#experiments">Experiments ↘</a>
+        </div>
         <div class="case" id="careerpilot">
           <div>
-            <small>Private project / FastAPI · React · SQLite</small>
+            <small>Private project / macOS</small>
             <h3>CareerPilot</h3>
             <p>
-              I built a macOS app to automate the repetitive parts of my job
-              search. It finds openings across job feeds and employer boards,
-              checks whether I can apply from India and ranks matches against my
-              skills.
+              I built a macOS job search assistant using FastAPI, React,
+              TypeScript, and SQLite. It discovers job opportunities based on my
+              preferences, ranks listings against my professional experience,
+              and generates tailored résumés for relevant positions.
             </p>
             <p>
-              It prepares a tailored résumé from verified experience and helps
-              fill supported forms in Chrome. I review the exact answers before
-              submission. If the form changes, I have to approve it again.
+              Before submitting an application, the assistant allows me to
+              review the form responses in Chrome. If the application form
+              changes or my approval expires, it automatically requests a fresh
+              review, ensuring that no application is submitted without valid
+              approval.
             </p>
           </div>
           <div data-flow="career"></div>
         </div>
-        <h3>Engineering experiments</h3>
+        <article class="case" id="wake">
+          <div>
+            <small>Paid project · TELUS Digital · Nov 2026</small>
+            <h3>Wake word detection</h3>
+            <p>
+              I built a Python pipeline to train a model to recognize wake
+              phrases in a dataset of utterances. I used TensorFlow and PyTorch
+              to work on the distinction between a direct request and similar
+              words in ordinary conversation.
+            </p>
+          </div>
+          <div data-flow="wake"></div>
+        </article>
+        <article class="case" id="evaluation">
+          <div>
+            <small>Paid project · DataAnnotation · Sep 2026</small>
+            <h3>AI agent evaluation</h3>
+            <p>
+              I reviewed code, reasoning and tool calls in AI responses. For
+              each failure, I explained what went wrong and showed how to
+              correct it. One common question was whether the result of a tool
+              call actually supported the answer.
+            </p>
+          </div>
+          <div data-flow="evaluation"></div>
+        </article>
+        <article class="case" id="logs">
+          <div>
+            <small>Personal concept · Aug 2026</small>
+            <h3>AI log analyzer</h3>
+            <p>
+              I designed this walkthrough around a debugging problem. When
+              several services report errors at once, which event should you
+              investigate first? The concept groups logs by request and shows
+              the evidence behind a possible cause.
+            </p>
+          </div>
+          <div data-flow="logs"></div>
+        </article>
+        <article class="case" id="invoice">
+          <div>
+            <small>Local online retailer · May 2026</small>
+            <h3>Invoice automation</h3>
+            <p>
+              I automated invoice preparation for an online seller in my town.
+              The workflow turns orders for clothing and other items into
+              itemized bills, so the seller can check quantities, prices and
+              totals in one place.
+            </p>
+          </div>
+          <div data-flow="invoice"></div>
+        </article>
+        <article class="case" id="hotel">
+          <div>
+            <small>Local hotel · Oct 2025</small>
+            <h3>Hotel reservations</h3>
+            <p>
+              I built a reservation website for a hotel in my town using React,
+              Node.js and Firebase. The walkthrough follows a guest from
+              choosing dates to confirming a room and shows how the booking
+              affects availability.
+            </p>
+          </div>
+          <div data-flow="hotel"></div>
+        </article>
+        <h3 id="experiments">Engineering experiments</h3>
         <p>
           Explore the results from three local experiments. Each one includes
           the source, tests and a benchmark you can run yourself.

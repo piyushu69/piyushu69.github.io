@@ -2,7 +2,7 @@
 
 [Visit the site](https://piyushu69.github.io/) · [GitHub profile](https://github.com/piyushu69)
 
-A professional portfolio with interactive walkthroughs for enterprise AI, trade processing, FIX Gateway and CareerPilot. All walkthroughs use synthetic data. The site also features a draggable parametric sculpture and three browser experiments. Press **Pause motion** to stop the animation. The site also honors the reduced motion preference.
+A professional portfolio with interactive walkthroughs for enterprise AI, trade processing, FIX Gateway, CareerPilot, paid AI work and independent projects. All walkthroughs use synthetic data. The site also features a draggable parametric sculpture and three browser experiments. Press **Pause motion** to stop the animation. The site also honors the reduced motion preference.
 
 ## Run locally
 

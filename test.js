@@ -46,3 +46,21 @@ test("professional context and public examples", () => {
   for (const flow of ["trade", "positions", "fix", "career"])
     assert.ok(html.includes('data-flow="' + flow + '"'));
 });
+test("all project walkthroughs have four steps and an illustration", () => {
+  const html = read("index.html");
+  const flows = Array.from(html.matchAll(/data-flow="(\w+)"/g), (m) => m[1]);
+  const { stories, illustrations } = vm.runInNewContext(
+    read("main.js")
+      .split("const stories =")[1]
+      .split("for (const el of document.querySelectorAll")[0]
+      .replace(/^/, "const stories =") + "\n;({stories,illustrations})",
+  );
+  assert.equal(new Set(flows).size, 12);
+  for (const k of [...flows, "order"]) {
+    assert.equal(stories[k][1].length, 4);
+    assert.equal(illustrations[k].length, 4);
+  }
+  assert.match(html, /50\+<\/strong>MCP tools/);
+  for (const name of ["TELUS Digital", "DataAnnotation"])
+    assert.ok(html.includes("Paid project · " + name));
+});

@@ -914,3 +914,107 @@ html.still {
     font-size: 13px;
   }
 }
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 40px;
+}
+.jump a,
+.variant,
+.play {
+  border: 1px solid #485750;
+  border-radius: 40px;
+  color: var(--mint);
+  font: var(--mono);
+  padding: 8px 13px;
+}
+.jump a:hover,
+.variant:hover,
+.play:hover {
+  background: var(--mint);
+  color: var(--bg);
+}
+.case[id],
+#experiments {
+  scroll-margin-top: 110px;
+}
+[data-flow] .cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.play {
+  white-space: nowrap;
+}
+.path {
+  margin: 22px 0 16px;
+}
+.strip {
+  display: flex;
+  height: 54px;
+  gap: 4px;
+  align-items: center;
+  margin: 0 0 20px;
+}
+.strip span,
+.strip i {
+  flex: 1;
+  min-width: 0;
+  background: var(--mint);
+  height: 100%;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: #10231c;
+  text-align: center;
+  font: 600 clamp(10px, 1vw, 14px) / 1.2 Space;
+  transition:
+    background 0.3s,
+    opacity 0.3s;
+  overflow-wrap: anywhere;
+}
+.strip .future {
+  background: #28292d;
+  color: transparent;
+}
+.strip .now {
+  background: var(--hot);
+  color: var(--bg);
+}
+.variant {
+  margin-bottom: 14px;
+}
+.demo-note {
+  color: var(--mint);
+  font: var(--mono);
+}
+@media (max-width: 480px) {
+  [data-flow] .cap,
+  .play {
+    font-size: 11px;
+  }
+  .strip {
+    gap: 2px;
+  }
+  .path button {
+    letter-spacing: -0.03em;
+  }
+  .advance {
+    gap: 4px;
+  }
+  .advance button:last-child {
+    padding: 9px 12px;
+  }
+}
+[data-flow] .cap .play {
+  padding: 8px 12px;
+  border: 1px solid #485750;
+}
+[data-flow] .cap .play:hover {
+  color: var(--bg);
+}
+.strip span.future {
+  color: #aaaab4;
+}
